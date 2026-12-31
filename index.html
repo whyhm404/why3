@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesayanganku — Pemutar Musik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="password-locked">
+    <section class="password-screen" id="password-screen" aria-labelledby="password-title">
+        <form class="password-form" id="password-form">
+            <h1 id="password-title">pass</h1>
+            <label for="password-input">Password</label>
+            <input id="password-input" type="password" inputmode="numeric" autocomplete="off" required>
+            <p class="password-error" id="password-error" role="alert" hidden>Password salah.</p>
+            <button type="submit">Masuk</button>
+        </form>
+    </section>
+
+    <div class="night-sky" aria-hidden="true">
+        <div class="stars"></div>
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="moon"></div>
+
+        <div class="cloud cloud-one"><span></span><span></span><span></span></div>
+        <div class="cloud cloud-two"><span></span><span></span><span></span></div>
+        <div class="cloud cloud-three"><span></span><span></span><span></span></div>
+
+        <div class="snowfall" id="snowfall"></div>
+        <div class="shooting-stars" id="shooting-stars"></div>
+        <div class="fireworks" id="fireworks"></div>
+
+        <div class="mountains mountains-back"></div>
+        <div class="mountains mountains-mid"></div>
+        <div class="mountains mountains-front"></div>
+        <div class="snow-ground"></div>
+    </div>
+
+    <main class="celebration">
+        <section class="music-player" aria-label="Pemutar musik">
+            <div class="music-controls">
+                <button class="play-button" id="play-button" type="button" aria-label="Putar lagu" aria-pressed="false">
+                    <span class="play-icon" aria-hidden="true">▶</span>
+                </button>
+                <div class="lyrics-display">
+                    <p class="lyric-line" id="current-lyric" aria-live="polite" aria-atomic="true">.....</p>
+                    <span class="lyric-ornament" aria-hidden="true">
+                        <span>✧</span>
+                        <span>·</span>
+                        <span>✦</span>
+                        <span>·</span>
+                        <span>✧</span>
+                    </span>
+                </div>
+                <span class="lyric-gif-frame">
+                    <img class="lyric-gif" src="images/Ciluk.gif" alt="GIF Ciluk">
+                </span>
+            </div>
+            <span class="visually-hidden" id="player-status" aria-live="polite"></span>
+            <svg class="music-wave" viewBox="0 0 320 36" preserveAspectRatio="none" aria-hidden="true">
+                <g class="wave-track">
+                    <path d="M0 18 C20 18 20 7 40 7 S60 29 80 29 100 10 120 10 140 25 160 25 180 8 200 8 220 28 240 28 260 12 280 12 300 18 320 18"></path>
+                    <path transform="translate(320 0)" d="M0 18 C20 18 20 7 40 7 S60 29 80 29 100 10 120 10 140 25 160 25 180 8 200 8 220 28 240 28 260 12 280 12 300 18 320 18"></path>
+                </g>
+            </svg>
+            <div class="timeline">
+                <span class="track-time" id="current-time">0:00</span>
+                <input class="seek-bar" id="seek-bar" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi lagu" disabled>
+            </div>
+            <audio id="audio-player" src="audio/Kesayanganku.mp3" preload="metadata"></audio>
+        </section>
+
+        <section class="star-game" aria-labelledby="game-title">
+            <h1 id="game-title">Tangkap 10 Bintang</h1>
+            <div class="game-status" id="game-status" aria-live="polite">Siap bermain?</div>
+            <div class="game-arena" id="game-arena" tabindex="0" role="application" aria-label="Area permainan. Gunakan tombol panah untuk menggerakkan kotak kado.">
+                <div class="gift-box" id="gift-box" aria-hidden="true">
+                    <span class="gift-body"></span>
+                    <span class="gift-lid"></span>
+                </div>
+            </div>
+            <div class="falling-star-layer" id="falling-star-layer" aria-hidden="true"></div>
+            <button class="game-start" id="game-start" type="button">Mulai bermain</button>
+        </section>
+
+        <div class="win-celebration" id="win-celebration" aria-live="polite" hidden>
+            <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+            <h2 class="win-title">
+                <span class="twinkle-star" aria-hidden="true">✦</span>
+                <span>Selamat!</span>
+                <span class="twinkle-star" aria-hidden="true">✦</span>
+            </h2>
+        </div>
+
+        <section class="message-unlock" id="message-unlock" aria-labelledby="unlock-prompt" hidden>
+            <div class="unlock-track" id="unlock-track" role="slider" tabindex="0" aria-label="Geser pegangan ke kanan untuk membaca pesan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="unlock-fill" id="unlock-fill" aria-hidden="true"></span>
+                <span class="unlock-hint" aria-hidden="true">GESER</span>
+                <span class="unlock-handle" id="unlock-handle" aria-hidden="true">›</span>
+            </div>
+        </section>
+
+        <section class="friendship-message" id="friendship-message" aria-label="Pesan untuk akhir tahun" hidden>
+            <p>Ga kerasa ya, besok udah beda tahun.</p>
+            <p>Ga kerasa juga kita udah temenan cukup lama, ya walaupun baru beberapa bulan.</p>
+            <p>Semoga di tahun berikutnya kita bisa jadi lebih baik lagi.</p>
+            <p>Dan semoga pertemanan kita tetap terjaga, walaupun nantinya ada masalah kecil atau hal lainnya.</p>
+            <p>Semoga semuanya bisa diselesaikan baik-baik tanpa harus merusak pertemanan kita.</p>
+            <p class="year-farewell" id="year-farewell"><span class="year-farewell-text">SEE YOU IN 2027</span></p>
+            <div class="story-gift-area" id="story-gift-area" aria-label="Kado dan 10 bintang yang tertangkap" hidden>
+                <div class="story-gift-display" id="story-gift-display"></div>
+                <div class="collected-stars" aria-hidden="true">
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                    <span class="collected-star">✦</span>
+                </div>
+                <img class="story-tari-gif" src="images/Tari.gif" alt="Dua karakter menari bersama">
+            </div>
+            <button class="message-toggle" id="message-toggle" type="button" aria-controls="friendship-message" aria-expanded="true" hidden>Sembunyikan teks</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
